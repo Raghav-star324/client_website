@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precision Dentistry | Perfect Smiles - Premium Dental Clinic</title>
+    <meta name="description"
+        content="Experience modern, premium dental care with 3D technology and a focus on comfort and high-tech hygiene.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Import Map for CDNs -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+                "gsap": "https://cdn.skypack.dev/gsap",
+                "gsap/ScrollTrigger": "https://cdn.skypack.dev/gsap/ScrollTrigger"
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div id="app">
+        <!-- Loader -->
+        <div id="loader" class="loader-overlay">
+            <div class="loader-content">
+                <div class="tooth-spinner"></div>
+                <p>Establishing Sterility...</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navbar" id="navbar">
+            <div class="container nav-content">
+                <div class="logo">
+                    <span class="logo-text">LUMINA</span><span class="logo-sub">DENTAL</span>
+                </div>
+                <div class="nav-links">
+                    <a href="#about">About</a>
+                    <a href="#treatments">Treatments</a>
+                    <a href="#technology">Tech</a>
+                    <a href="#contact" class="btn btn-pill">Book Appointment</a>
+                </div>
+            </div>
+        </nav>
+
+        <main>
+            <!-- Hero Section -->
+            <section id="hero" class="hero">
+                <div class="container hero-grid">
+                    <div class="hero-text">
+                        <h1 class="reveal-text">Precision Dentistry.<br><span class="accent">Perfect Smiles.</span></h1>
+                        <p class="fade-up">Experience the future of oral health with 3D-guided surgery, bioluminescent
+                            diagnosis, and ultra-comfortable treatments.</p>
+                        <div class="hero-btns fade-up">
+                            <a href="#contact" class="btn btn-primary">Book Appointment</a>
+                            <a href="#treatments" class="btn btn-secondary">View Treatments</a>
+                        </div>
+                    </div>
+                    <div class="hero-visual" id="three-canvas-container">
+                        <!-- Three.js Canvas will be injected here -->
+                    </div>
+                </div>
+                <div class="scroll-indicator">
+                    <span class="mouse">
+                        <span class="wheel"></span>
+                    </span>
+                    <span class="text">Scroll to Explore</span>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="about section">
+                <div class="container">
+                    <div class="section-header center">
+                        <span class="badge">The Lumina Standard</span>
+                        <h2>Artistry Meets Hygiene</h2>
+                    </div>
+                    <div class="about-grid">
+                        <div class="about-card" data-speed="1.1">
+                            <div class="card-icon">🦷</div>
+                            <h3>3D Precision</h3>
+                            <p>Every procedure is pre-visualized in 3D to ensure microscopic accuracy and minimal
+                                recovery time.</p>
+                        </div>
+                        <div class="about-card" data-speed="1.2">
+                            <div class="card-icon">🛡️</div>
+                            <h3>Sterile Horizon</h3>
+                            <p>Beyond hospital grade. Our clinics use negative pressure air filtration and UV-C
+                                sterilization robots.</p>
+                        </div>
+                        <div class="about-card" data-speed="1.3">
+                            <div class="card-icon">✨</div>
+                            <h3>Patient Comfort</h3>
+                            <p>Binaural soundscapes and climate-controlled chairs designed for deep relaxation during
+                                treatment.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Treatments Section -->
+            <section id="treatments" class="treatments section">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="badge">Specialized Services</span>
+                        <h2>Future-Ready Treatments</h2>
+                    </div>
+                    <div class="treatment-grid">
+                        <div class="treatment-card">
+                            <div class="card-image">
+                                <div class="mini-3d" data-model="implant"></div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Bio-Implants</h3>
+                                <p>Next-gen titanium and ceramic solutions that integrate perfectly with your bone
+                                    structure.</p>
+                                <a href="#" class="learn-more">Learn More <span>→</span></a>
+                            </div>
+                        </div>
+                        <div class="treatment-card">
+                            <div class="card-image">
+                                <div class="mini-3d" data-model="ortho"></div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Digital Ortho</h3>
+                                <p>Clear aligners tracked by AI to achieve your perfect smile 50% faster than
+                                    traditional braces.</p>
+                                <a href="#" class="learn-more">Learn More <span>→</span></a>
+                            </div>
+                        </div>
+                        <div class="treatment-card">
+                            <div class="card-image">
+                                <div class="mini-3d" data-model="whitening"></div>
+                            </div>
+                            <div class="card-content">
+                                <h3>Laser Whitening</h3>
+                                <p>Cold laser technology that removes years of staining without sensitivity in just 20
+                                    minutes.</p>
+                                <a href="#" class="learn-more">Learn More <span>→</span></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technology Section -->
+            <section id="technology" class="technology section">
+                <div class="container">
+                    <div class="tech-grid">
+                        <div class="tech-visual">
+                            <div class="tech-orb">
+                                <div class="inner-orb"></div>
+                                <div class="orbit-item dental-scanner">Scan</div>
+                                <div class="orbit-item laser-tool">Laser</div>
+                                <div class="orbit-item ai-brain">AI</div>
+                            </div>
+                        </div>
+                        <div class="tech-content">
+                            <span class="badge">Advanced Equipment</span>
+                            <h2>The Precision Stack</h2>
+                            <p>We invest 20% of our revenue back into the latest dental technologies to ensure your
+                                comfort and the longevity of our work.</p>
+                            <ul class="tech-list">
+                                <li><strong>Quantum Scans:</strong> 0.01mm precision imaging.</li>
+                                <li><strong>Cold Laser:</strong> Minimal heat during procedures.</li>
+                                <li><strong>AI Diagnosis:</strong> Early detection of 50+ dental issues.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials Section -->
+            <section id="testimonials" class="testimonials section bg-soft">
+                <div class="container">
+                    <div class="section-header center">
+                        <span class="badge">Patient Stories</span>
+                        <h2>Smiles Reimagined</h2>
+                    </div>
+                    <div class="testimonial-slider">
+                        <div class="testimonial-card">
+                            <div class="patient-info">
+                                <div class="patient-avatar"></div>
+                                <div>
+                                    <h4>Sarah J.</h4>
+                                    <p>Product Designer</p>
+                                </div>
+                            </div>
+                            <p class="quote">"I never thought a dental visit could feel like a spa day. The 3D prep made
+                                me feel so confident in the surgical outcome."</p>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                        <div class="testimonial-card">
+                            <div class="patient-info">
+                                <div class="patient-avatar"></div>
+                                <div>
+                                    <h4>Marcus T.</h4>
+                                    <p>Software Engineeer</p>
+                                </div>
+                            </div>
+                            <p class="quote">"The technology here is mind-blowing. No pain, and the digitalization of
+                                the entire process is so efficient."</p>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Appointment Section -->
+            <section id="contact" class="contact section">
+                <div class="container">
+                    <div class="contact-box">
+                        <div class="contact-info">
+                            <h2>Begin Your Transformation</h2>
+                            <p>Join our waitlist for a specialized 3D dental scan and consultation with our lead
+                                surgeons.</p>
+                            <div class="contact-details">
+                                <div class="detail"><span class="icon">📍</span> 101 Silicon Valley, CA</div>
+                                <div class="detail"><span class="icon">📞</span> +1 (555) 000-2026</div>
+                                <div class="detail"><span class="icon">✉️</span> hello@luminadental.com</div>
+                            </div>
+                        </div>
+                        <div class="contact-form-container">
+                            <form id="appointment-form" class="appointment-form">
+                                <div class="form-group">
+                                    <input type="text" id="name" required placeholder=" ">
+                                    <label for="name">Full Name</label>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" id="email" required placeholder=" ">
+                                    <label for="email">Email Address</label>
+                                </div>
+                                <div class="form-group">
+                                    <select id="service" required>
+                                        <option value="" disabled selected>Select Service</option>
+                                        <option value="implant">Bio-Implant</option>
+                                        <option value="ortho">Digital Ortho</option>
+                                        <option value="whitening">Laser Whitening</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <input type="date" id="date" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary full-width">Initialize
+                                    Consultation</button>
+                            </form>
+                            <div id="form-success" class="form-success hidden">
+                                <div class="success-icon">✓</div>
+                                <h3>Scan Scheduled!</h3>
+                                <p>A confirmation email has been sent to your digital wallet.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-grid">
+                    <div class="footer-brand">
+                        <div class="logo">
+                            <span class="logo-text">LUMINA</span><span class="logo-sub">DENTAL</span>
+                        </div>
+                        <p>The convergence of medicine, architecture, and technology.</p>
+                    </div>
+                    <div class="footer-links">
+                        <h4>Explore</h4>
+                        <ul>
+                            <li><a href="#">Philosophy</a></li>
+                            <li><a href="#">Technology</a></li>
+                            <li><a href="#">Sustainability</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-social">
+                        <h4>Follow</h4>
+                        <div class="social-icons">
+                            <a href="#" class="social-icon">IG</a>
+                            <a href="#" class="social-icon">TW</a>
+                            <a href="#" class="social-icon">LI</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2026 Lumina Dental Clinic. Built with precision.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module" src="main.js"></script>
+</body>
+
+</html>
